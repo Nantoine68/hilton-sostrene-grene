@@ -28,7 +28,8 @@ jobs:
           unzip -oq box-jeux-euros.zip -d public
           unzip -oq famille-grene.zip -d public
           unzip -oq tarifs-paris.zip -d public
-          sed -i -E 's#(src|href)="(lang-(fr|en|da)\.js|catalogue\.js|app\.js|visites\.js|sections\.css|jeux\.js)"#\1="\2?v=20261209-tarifs-paris"#g' public/index.html public/concept.html public/jeux.html
+          unzip -oq histoire-deux-photos.zip -d public
+          sed -i -E 's#(src|href)="(lang-(fr|en|da)\.js|catalogue\.js|app\.js|visites\.js|sections\.css|jeux\.js|histoire\.js|famille-grene\.css)"#\1="\2?v=20261209-histoire"#g' public/index.html public/concept.html public/jeux.html
           test -f public/index.html
       - uses: actions/upload-pages-artifact@v4
         with:
